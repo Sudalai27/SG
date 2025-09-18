@@ -1,0 +1,285 @@
+﻿
+@{
+    ViewBag.Title = "Dashboard1";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/angular-busy.min.css" rel="stylesheet" />
+<link href="~/Content/jBox.css" rel="stylesheet" />
+
+
+<style>
+    .box {
+        width: 20%;
+        margin: 0 auto;
+        background: rgba(255,255,255,0.2);
+        padding: 35px;
+        border: 2px solid #fff;
+        border-radius: 20px/50px;
+        background-clip: padding-box;
+        text-align: center;
+    }
+
+    .button {
+        font-size: 1em;
+        padding: 10px;
+        color: #fff;
+        border: 2px solid orange;
+        border-radius: 20px/50px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.3s ease-out;
+    }
+
+        .button:hover {
+            background: orange;
+        }
+
+    .overlay {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.7);
+        transition: opacity 500ms;
+        visibility: hidden;
+        z-index: 1042;
+        opacity: 0;
+        overflow: scroll;
+    }
+
+        .overlay:target {
+            visibility: visible;
+            opacity: 1;
+        }
+
+    .popup {
+        margin: 70px auto;
+        padding: 20px;
+        background: #fff;
+        border-radius: 5px;
+        width: 90%;
+        position: relative;
+        transition: all 5s ease-in-out;
+    }
+
+        .popup h2 {
+            margin-top: 0;
+            color: #333;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+
+        .popup .close {
+            position: absolute;
+            top: -5px;
+            right: 3px;
+            transition: all 200ms;
+            font-size: 30px;
+            font-weight: bold;
+            text-decoration: none;
+            color: #000000;
+        }
+
+            .popup .close:hover {
+                color: orange;
+            }
+
+        .popup .content {
+            max-height: 30%;
+            overflow: auto;
+        }
+
+    .popup-scroll {
+        border: 1px solid #c2d8eb;
+        height: 650px;
+        width: 33%;
+        margin-left: 2px;
+        float: left;
+        overflow-y: scroll;
+        overflow-x: none !important;
+    }
+
+    .pop-bg {
+        background: #f0f0f0;
+    }
+
+    .all-pop .form-group {
+        margin-top: 3px;
+        margin-bottom: 3px;
+    }
+</style>
+<style>
+    .table-striped > tbody > .dash-row:nth-of-type(odd) {
+        background-color: #fffdf8 !important;
+    }
+
+    .table-bordered > tbody > .dash-row > td {
+        border: 1px solid #a29f9f;
+        padding: 3px;
+        font-size: 13px;
+    }
+
+    td.New-complete {
+        background: #e1ffe1;
+        text-align: center;
+    }
+
+    td.Clf-complete {
+        background: #efe1e1;
+        text-align: center;
+    }
+
+    td.update-complete {
+        background: #d2e5ff;
+        text-align: center;
+    }
+
+    td.issue-complete {
+        background: #f3b9b9;
+        text-align: center;
+    }
+
+    .all-data {
+        text-align: center;
+    }
+
+    tr.all-data th {
+        text-align: center;
+    }
+</style>
+
+<section role="main" class="content-body" ng-controller="Dashboard1Controller">
+
+    <header class="alert-messages">
+        <div class="col-md-12">
+            <div class="col-md-6"></div>
+            <div class="col-md-2">
+                <div cg-busy="cgBusyPromises" style="margin-top: -45px;z-index: 11111;position:fixed;width:50%"> </div>
+            </div>
+        </div>
+    </header>
+    <!-- start: page -->
+    <section class="panel">
+        <header class="panel-heading">
+            <h2 class="panel-title">DASHBOARD1</h2>
+        </header>
+
+        <div class="tab-content">
+
+            <div class="row">
+
+
+                <div class="form-group">
+
+                    <div class="col-md-3">
+
+                    </div>
+
+                    <div class="col-md-2">
+                        <input type="text" id="txtdte" name="Fromdate" ng-model="dte" class="form-control" autocomplete="off" placeholder="From Date" required>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" id="txtdte1" name="Todate" ng-model="dte1" class="form-control" autocomplete="off" placeholder="To Date" required>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-primary" ng-click="bindRequestHistory()">Go</button><div cg-busy="promise"></div>
+                    </div>
+                    <div class="col-md-2">
+
+                    </div>
+
+
+                </div>
+
+              
+
+
+                <div class="col-md-12">
+                    <div class="table-responsive">
+                        <div style="width:98.5%">
+                            <table class="table table-bordered mb-none">
+                                <thead>
+
+                                    <tr class="all-data">
+                                        <th style="width: 25%;" colspan="5"></th>
+
+
+
+                                        <th style="width: 10%;" colspan="2">Total Request attended</th>
+
+                                        <th style="width: 20%;" colspan="4"></th>
+
+
+                                    </tr>
+                                    <tr class="all-data">
+                                        <th style="width: 5%; background-color: #a5ec92">Date</th>
+                                        <th style="width: 5%; background-color: #a5ec92">Request Raised</th>
+                                        <th style="width: 5%; background-color: #a5ec92">Released</th>
+                                        <th style="width: 5%; background-color: #a5ec92">Tot Open Req at cat</th>
+
+                                        <th style="width: 5%; background-color: #a5ec92">Catalog Completed</th>
+
+                                        <th style="width: 5%; background-color: #40ca1c">CLF</th>
+                                        <th style="width: 5%; background-color: #40ca1c">Cat Saved</th>
+                                        <th style="width: 5%; background-color: #a5ec92">Pending at Cataloger</th>
+                                        <th style="width: 5%; background-color: #a5ec92">Pending at Approver</th>
+                                        <th style="width: 5%; background-color: #a5ec92">Pending at QC</th>
+                                        <th style="width: 5%; background-color: #a5ec92">Pending at SAP</th>
+
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                        <div style="display:block;max-height:400px;overflow-y:scroll;">
+                            <table class="table table-bordered mb-none">
+
+                                <tbody>
+
+                                    <tr id="{{$index}}" style="cursor:pointer" ng-style="$index==0 ? @*{'background-color':'#a5ec92'}*@:''" ng-repeat="mdl in ItemHistoryList" class="all-data">
+                                        <td style="width: 5%;">{{mdl.CreatedOn =='/Date(-62135596800000)/'?'': mdl.CreatedOn.replace('/Date(','').replace(')/','') | date:"MMM dd yyyy"}}</td>
+
+
+                                        <td style="width: 5%;">{{mdl.total}}</td>
+                                        <td style="width: 5%;">{{mdl.Clf_Off_P}}</td>
+                                        <td style="width: 5%;">{{mdl.Clf_Off_C}}</td>
+                                        <td style="width: 5%;">{{mdl.Completed}}</td>
+
+                                        <td style="width: 5%;">{{mdl.CLF_C}}</td>
+
+
+                                        <td style="width: 5%;">{{mdl.Issue_P}}</td>
+                                        <td style="width: 5%;">{{mdl.Pending}}</td>
+
+                                        <td style="width: 5%;">{{mdl.New_Off_P}}</td>
+                                        <td style="width:5%">{{mdl.Update_P}}</td>
+                                        <td style="width: 5%;">{{mdl.New_P}}</td>
+
+
+
+
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+                <div class="from-group">
+                    &nbsp;
+                </div>
+
+
+            </div>
+
+        </div>
+    </section>
+</section>
+<script src="~/Scripts/ctrls/Dashboard1.js"></script>
+<script src="/Scripts/angular-busy.min.js"></script>
+<script src="~/Scripts/jBox.js"></script>
+

@@ -1,0 +1,1487 @@
+﻿
+@{
+    ViewBag.Title = "index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="/Content/angular-busy.min.css" rel="stylesheet" />
+<link href="~/Content/jBox.css" rel="stylesheet" />
+<style>
+    
+    #mytable {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+#mytable td, #mytable th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+#mytable table,
+thead,
+th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background-color: #306897;
+  color: white;
+  font-weight: bold;
+}
+#fnt label {
+  font-size: 15px;
+}
+#txtarea {
+    width:90%;
+    max-width:90%;
+    max-height:30%;
+}
+</style>
+<section role="main" class="content-body" ng-controller="app_controller">
+  
+
+    <header class="alert-messages">
+        <div class="col-md-12">
+            <div class="col-md-6"></div>
+            <div class="col-md-2">
+                <div cg-busy="cgBusyPromises" style="margin-top: -45px;z-index: 11111;position:fixed;width:50%"> </div>
+            </div>
+        </div>
+    </header>
+    <!-- start: page -->
+    <div class="col-md-12">
+        <div class="col-md-4"></div>
+        <div class="col-md-4">
+            <div class="alert alert-top" ng-show="NotifiyRes" ng-class="Notify" style="margin-top:5px;margin-bottom:5px;">
+                <button type="button" class="close" ng-click="NotifiyRes = !NotifiyRes"><i class="fas fa-times"></i></button>
+                <label ng-bind="Res" class="erroe-hold" />
+            </div>
+        </div>
+        <div class="col-md-4"></div>
+    </div>
+    <div class="row" >
+        <div class="col-xs-12">
+            <section class="panel">
+                <header class="panel-heading">
+                    <h2 class="panel-title">Approver</h2>
+                </header>
+              
+                <div class="create-panels">
+                    <div class="form-group">
+                        <div class="tabs create-panel">
+                            <ul class="nav nav-tabs">
+                                <li class="active">
+                                    <a href="#Pending" data-toggle="tab" aria-expanded="true" ng-click="Loadpop()"> Pending</a>
+                                </li>
+                                <li>
+                                    <a href="#Approved" data-toggle="tab" aria-expanded="false" ng-click="Loadpop1()"> Approved</a>
+                                </li>
+                                <li>
+                                    <a href="#Rejected" data-toggle="tab" aria-expanded="false" ng-click="Loadpop2()"> Rejected</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div id="Pending" class="tab-pane active">
+                                    <div class="row">
+                                        <form name="Form_appprove1" ng-show="Req.itemId!=''" novalidate >
+                                            <div class="col-md-12">
+                                                <section class="content-with-menu mailbox">
+                                                
+                                                                     
+                                                    <div class="col-md-12">
+                                                        <div class="table-responsive" >
+                                                            <table id="maintable" class="table table-bordered mb-none">
+                                                                <thead class="top-border">
+                                                                    <tr >
+                                                                        <th style="width: 10%">Item Id</th>
+                                                                        <th style="width: 10%">Plant</th>
+                                                                        <th style="width: 10%">Storage Location</th>
+                                                                        <th style="width: 10%">Materialtype</th>
+                                                                        @*<th style="width: 10%">Industrysector</th>*@
+                                                                        <th style="width: 10%">Materialgroup</th>
+                                                                        
+                                                                       
+                                                                        <th style="width: 20%">Source</th>
+                                                                     
+                                                                        <th ng-click="sortrequester('requester')" style="width: 10% ;padding :5px 1px 1px 1px">Requester<div ng-class="getSortClass('requester')" class="arrow-down"></div></th>
+                                                                        <th style="width: 10%">Requested On</th>
+                                                                        <th style="width: 4%"></th>
+                                                                       
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr class="data-contact-person {{Req.itemStatus}}" ng-repeat="Req in rows| orderBy: sortColumn : reverseSort" ng-click="load_data_to_approve($index)">
+                                                                      
+                                                                        <td style="width:10%">
+                                                                            <label class="req-label" ng-bind="Req.itemId"> </label>
+                                                                        </td>
+                                                                        <td style="width:10%">
+                                                                            <label class="req-label" ng-bind="Req.plant">  </label>
+                                                                        </td>
+                                                                        <td style="width:10%">
+                                                                            <label class="req-label" ng-bind="Req.storage_Location"> </label>
+                                                                        </td>
+                                                                        <td style="width:10%">
+                                                                            <label class="req-label" ng-bind="Req.Materialtype"> </label>
+                                                                        </td>
+                                                                        @*<td style="width:10%">
+                                                                            <label class="req-label" ng-bind="Req.Industrysector"> </label>
+                                                                        </td>*@
+                                                                        <td style="width:10%">
+                                                                            <label class="req-label" ng-bind="Req.MaterialStrategicGroup"> </label>
+                                                                        </td>
+                                                                           <td style="width:20%">
+                                                                            <label class="req-label" ng-bind="Req.source"> </label>
+                                                                        </td>
+                                                                       
+                                                                        <td style="width:10%">
+                                                                            <label class="req-label" ng-bind="Req.requester"></label>
+                                                                        </td>
+                                                                        <td style="width:10%">
+                                                                            <label class="req-label" ng-bind="Req.requestStatus"> </label>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="checkbox-custom checkbox-default">
+                                                                                <input type="checkbox" ng-click="singlechk(Req.itemId,$index)" ng-model='chkSelected' id="chk{{$index}}" /><label for="checkboxExample1"></label>
+                                                                                </div>
+</td>
+
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                                   
+                                                </section>
+                                            </div>
+                                        </form>
+                                        <form name="Form_appprove" ng-submit="Form_appprove.$valid && Approve_item()" ng-show="Req.itemId!=''" novalidate>
+                                            <div class="col-md-12">
+                                                <div class="col-md-6">
+                                                    <table border="1" id="mytable">
+
+                                                        <tr>
+
+                                                            <td width="15%" bgcolor="#c2d8eb"><label>Item Id</label></td>
+                                                            <td width="35%">
+
+                                                                <label> {{Req.itemId}} <span><a id="showstatus" ng-show="Req.itemId!=null" style="cursor:pointer;color:black" ng-click="showuserMap(Req.itemId)"><i class="fas fa-clipboard-list" style="font-size: 20px !important;width: 30px;height: 30px;border: 2px solid #3e79cb;line-height: 24px;text-align: center;" title="View Item Status"></i></a></span> </label>
+                                                                <br />
+                                                            </td>
+
+                                                        </tr>
+                                                        <tr>
+                                                            <td width="15%" bgcolor="#c2d8eb">
+                                                                <label>Request Id</label>
+                                                            </td>
+                                                            <td width="35%">
+                                                                <label ng-bind="Req.requestId"></label>
+                                                                <br />
+                                                            </td>
+
+                                                        </tr>
+                                                        <tr>
+                                                            <td bgcolor="#c2d8eb">
+                                                                <label>Plant</label>
+                                                            </td>
+                                                            <td>
+                                                                <label ng-bind="Req.plant"></label>
+                                                                <br />
+                                                            </td>
+
+                                                        </tr>
+                                                        <tr>
+                                                            <td bgcolor="#c2d8eb">
+                                                                <label>Storage Location</label>
+                                                            </td>
+                                                            <td>
+                                                                <label ng-bind="Req.storage_Location"></label>
+                                                                <br />
+                                                            </td>
+                                                        </tr>
+
+                                                        @*<tr>
+            <td bgcolor="#c2d8eb">
+                <label>Industrial Sector</label>
+            </td>
+            <td>
+                <label ng-bind="Req.Industrysector!=null?Req.Industrysector :'-'"></label>
+                <br />
+            </td>
+        </tr>*@
+                                                        <tr>
+                                                            <td bgcolor="#c2d8eb">
+                                                                <label>Requester</label>
+                                                            </td>
+                                                            <td>
+                                                                <label ng-bind="Req.requester"></label>
+                                                                <br />
+                                                            </td>
+                                                        </tr>
+
+
+
+                                                        <tr>
+
+                                                            <td bgcolor="#c2d8eb">
+                                                                <label>Material Type</label>
+                                                            </td>
+                                                          
+                                                            <td width="35%">
+                                                              
+                                                                    <select class="form-control" id="Mattype" ng-model="Req.Materialtype" name="mattype" @*ng-options="x for x in MaterialTypeList"*@ ng-options="x.Code as x.Title +'-'+ x.Code for x in (MasterList | filter:{'Label': 'Material type' })" ng-required="true">
+                                                                        <option value="" selected="selected">Select MaterialType </option>
+                                                                    </select>
+                                                              
+                                                            </td>
+</tr>
+                                                        <tr>
+                                                            <td bgcolor="#c2d8eb">
+                                                                <label>Batch Management</label>
+                                                            </td>
+                                                            <td>
+                                                                <label ng-bind="Req.Batch"></label>
+                                                                <br />
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td bgcolor="#c2d8eb">
+                                                                <label>Material Group</label>
+                                                            </td>
+                             
+                                                            <td width="35%">
+
+                                                                <select class="form-control" id="Matgrp" ng-model="Req.MaterialStrategicGroup" name="matgrp" @*ng-options="x for x in MaterialTypeList"*@ ng-options="x.Code as x.Title +'-'+ x.Code for x in (MasterList | filter:{'Label': 'Material Strategic Group' })" ng-required="true">
+                                                                    <option value="" selected="selected">Select Material Group </option>
+                                                                </select>
+
+                                                            </td>
+
+                                                        </tr>
+                                                        <tr>
+                                                            <td bgcolor="#c2d8eb">
+                                                                <label>UOM</label>
+                                                            </td>
+                                                            <td width="35%">
+
+                                                                <select class="form-control" id="Uom" ng-model="Req.UOM" name="uom" ng-options="x.UOMNAME as x.UOMNAME for x in uomList1" ng-required="true">
+                                                                    <option value="" selected="selected">Select Uom </option>
+                                                                </select>
+
+                                                            </td>
+
+                                                        </tr>
+                                                        <tr>
+                                                            <td bgcolor="#c2d8eb">
+                                                                <label>Source</label>
+                                                            </td>
+                                                            <td>
+
+                                                                <textarea id="txtarea" align="center" name="rmrk" rows="2" ng-model="Req.source" class="form-control immediate-help"></textarea>
+
+
+
+                                                                <button type="button" class="btn btn-xs btn-primary" name="search" ng-click="getpossibledup(source2)"><i class="fa fa-search" ng-hide="search"></i><i class="fa fa-spinner fa-spin" ng-hide="load"></i></button><< Click here for duplicate check
+                                                                @*<button type="button" class="btn btn-xs btn-primary" name="search" ng-click="getpossibledup()"><i class="fa fa-search"></i></button>*@
+                                                            </td>
+
+                                                        </tr>
+
+
+                                                        <tr ng-show="Req.attachment != null && Req.attachment != ''">
+                                                            <td bgcolor="#c2d8eb">
+                                                                <label>Attachment</label>
+                                                            </td>
+                                                            <td colspan="3">
+                                                                <label>  <a ng-click="Downloadfile(Req.itemId)" class="on-default edit-row download"><i class="fa fa-download"></i> Download</a></label>
+                                                                <br />
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td bgcolor="#c2d8eb">
+                                                                <label>Remarks</label>
+                                                            </td>
+                                                            <td>
+                                                                <textarea align="center" name="rmrk" placeholder="Enter Remarks here" rows="2" ng-model="model_reject" class="form-control immediate-help"></textarea>
+
+                                                            </td>
+                                                        </tr>
+
+
+                                                    </table>
+                                                    </div>
+                                                <div class="col-md-6" ng-hide="true">
+                                                    <table border="0" id="mytable">
+                                                      
+                                                        <tr>
+
+                                                            <td width="15%" bgcolor="#c2d8eb">
+                                                                <label>Noun</label>
+                                                            </td>
+                                                            <td width="35%">
+                                                                <input type="text" class="form-control immediate-help"  name="nun" ng-pattern="/^(\D)+$/" ng-model="Req.Noun" ng-blur="NM.Noun=NM.Noun.toUpperCase();" @*ng-change="loadmodifier(Req.Noun.toUpperCase())"*@ auto-complete>
+
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+
+                                                            <td width="15%" bgcolor="#c2d8eb">
+                                                                <label>Modifier</label>
+                                                            </td>
+                                                            <td width="35%">
+
+                                                                <select ng-model="Req.Modifier" class="form-control"  name="modll" ng-change="ChangeModifier()" ng-options="x.Modifier as x.Modifier for x in Modifiers">
+                                                                    <option value="">Select</option>
+                                                                </select>
+                                                            </td>
+                                                        </tr>
+                                                        <tr ng-show="Characteristics!=null">
+
+                                                            <td bgcolor="#c2d8eb">
+
+                                                                <div ng-repeat="uo in Characteristics | orderBy:'Squence'" class="col-md-12 no-padding text-size">
+                                                                    <label class="control-label" style="text-transform:capitalize" ng-class="{'tdback':uo.Mandatory=='Yes'}" ng-model="uo.Characteristic" for="textareaDefault">{{uo.Characteristic | capitalize}}</label>
+                                                                </div>
+
+
+                                                            </td>
+                                                            <td>
+
+
+                                                                <div ng-repeat="uo in Characteristics | orderBy:'Squence'" class="col-md-12 no-padding text-size">
+
+
+                                                                    <div ng-class="{'has-error':reqform_multi.$submitted && reqform_multi.val{{$index}}.$error.pattern}">
+                                                                        <input id="val{{$index}}" type="text" list="lstitms" ng-change="Check()" ng-focus="SelectCharater(cat.Noun,cat.Modifier,uo.Characteristic)" class="form-control" ng-pattern="uo.Validation" ng-model="uo.Value"  autocomplete="off" capitalize>
+                                                                        <div ng-show="reqform_multi.val{{$index}}.$error.pattern" class="input-help">
+                                                                            <h4 ng-show="reqform_multi.val{{$index}}.$error.pattern">Enter numeric only</h4>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+
+
+                                                            </td>
+                                                        </tr>
+                                                        <tr ng-show="Req.Item_Type!=null">
+                                                            <td bgcolor="#c2d8eb">
+                                                                <label>Item Category</label>
+                                                            </td>
+                                                            <td>
+                                                                <label ng-bind="Req.Item_Type"></label>
+                                                                <br />
+                                                            </td>
+                                                        </tr>
+                                                        <tr  ng-show="Req.Item_Type!=null">
+                                                            <td bgcolor="#c2d8eb">
+                                                                <label>Part No</label>
+                                                                           </td>
+                                                            <td>
+                                                                <input type="text" class="form-control" ng-model="Req.PartNo" capitalize>
+                                                                <br />
+                                                            </td>
+                                                        </tr>
+                                                        <tr  ng-show="Req.Item_Type!=null" >
+                                                            <td bgcolor="#c2d8eb">
+                                                                <label>Manufacturer</label>
+                                                            </td>
+                                                            <td>
+                                                                <input type="text" class="form-control" ng-model="Req.Manufacturer"autocomplete="off" auto-complete2 >
+
+                                                                <br />
+                                                            </td>
+                                                        </tr>
+
+                                                    </table>
+                                                </div>
+
+
+                                                </div>
+                                            <div class="col-md-12">
+                                                <br />
+                                                <div align="center">
+                                                    <button type="button" class="mb-xs mt-xs mr-xs btn btn-primary" ng-click="Approve_item()">Approve</button>&nbsp;
+                                                    <button type="button" class="mb-xs mt-xs mr-xs btn btn-primary" ng-click="Reject_item()">Reject</button>
+                                                    @*<button type="button" class="mb-xs mt-xs mr-xs btn btn-primary" ng-show="Req.Modifier!=null" ng-click="checkdupApprove()">Check Duplicate</button>*@
+                                             
+                                                </div>
+                                            
+                                            </div>
+                                         <div class="col-md-12">
+                                             <div class="col-md-2"></div>
+                                             <div class="col-md-8 center">
+                                                 <div id="divduplicate" style="display:none;" class="input-help1">
+                                                     <div style="display: block;max-height: 400px;min-width:900px;overflow-y: auto;">
+                                                         <i ng-click="closeData1()" class="far fa-times-circle fa-2x pull-right"></i>
+                                                         <h4 ng-bind="'Item matches with'" style="font-weight:bold;"></h4>
+                                                         <div ng-repeat="ls in ApprovedupList" class="item-border">
+                                                             <label><label style="font-weight:bold" ng-bind="'Item Code: '"></label><label ng-bind="ls.Itemcode"></label></label>
+                                                             <label><label style="font-weight:bold" ng-bind="'Short Desc: '"></label><label ng-bind="ls.Shortdesc"></label></label>
+                                                             <label><label style="font-weight:bold" ng-bind="'Long Desc: '"></label><label ng-bind="ls.Longdesc"></label></label>
+                                                             <label><label style="font-weight:bold;color:blue;" ng-bind="'Duplicate: '"></label><label style="color:blue;" ng-bind="ls.batch"></label><span style="color:blue;">%</span></label>
+                                                         </div>
+                                                       
+                                                     </div>
+                                                 </div>
+                                             </div>
+                                             <div class="col-md-2"></div>  
+                                                                                </div>
+</form>
+                                        <form ng-show="Req.itemId==''" align="center">
+                                            <label>No files to approve</label>
+                                        </form>
+                                    </div>
+                                </div>
+                                <div class="table-responsive" id="cotentidnew" style="display:none">
+
+                                    <table class="table table-bordered mb-none" ng-hide=hidetb1>
+                                        <thead class="top-border">
+                                            <tr>
+                                                <th>Item Code</th>
+                                                <th>Short Desc</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="src in sResult">
+                                                <td><label ng-bind="src.Itemcode"></label></td>
+                                                <td><label ng-bind="src.Shortdesc"></label></td>
+                                                <td class="actions">
+
+                                                    <div class="col-md-3" id="Modal-2" ng-click="clickToOpen(src.Itemcode)" style="cursor:pointer"><i class="fa fa-search"></i></div>
+                                                    @*<a class="modal-with-form" style="cursor:pointer" href="#popup1" ng-click="clickToOpen(src.Itemcode)"><i class="fa fa-search"></i></a>*@
+
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                  
+                                </div>
+                                <div id="cotentid" style="display:none">
+                                    <div class="content">
+                                        <div class="panel-body">
+                                            <div class="col-md-12">
+                                                <div class="col-md-4 popup-scroll">
+                                                    <div class="all-pop">
+                                                        <form>
+                                                            <div class="form-group">
+
+                                                                <div class="text-center" style="background: #c2d8eb;">Item Data</div>
+
+                                                            </div>
+                                                            <div class="form-group pop-bg">
+                                                                <label class="col-md-5 control-label">Item Code</label>
+                                                                <div class="col-md-7">
+                                                                    <label class="ccontrol-label" ng-bind="var.Itemcode">{{var.Itemcode}}</label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group pop-bg">
+                                                                <label class="col-md-5 control-label">Material Code</label>
+                                                                <div class="col-md-7">
+                                                                    <label class="ccontrol-label" ng-bind="var.Materialcode"></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <label class="col-md-5 control-label">Legacy</label>
+                                                                <div class="col-md-7">
+                                                                    <label class="control-label" ng-bind="var.Legacy"></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group pop-bg">
+                                                                <label class="col-md-5 control-label">Short Desc</label>
+                                                                <div class="col-md-7">
+                                                                    <label class="control-label" ng-bind="var.Shortdesc"></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <label class="col-md-5 control-label">Long Desc</label>
+                                                                <div class="col-md-7">
+                                                                    <label class="control-label" ng-bind="var.Longdesc"></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group pop-bg">
+                                                                <label class="col-md-5 control-label">Noun</label>
+                                                                <div class="col-md-7">
+                                                                    <label class="control-label" ng-bind="var.Noun"></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <label class="col-md-5 control-label">Modifier</label>
+                                                                <div class="col-md-7">
+                                                                    <label class="control-label" ng-bind="var.Modifier"></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group pop-bg">
+                                                                <label class="col-md-5 control-label">Addition Info</label>
+                                                                <div class="col-md-7">
+                                                                    <label class="control-label" ng-bind="var.Additionalinfo"></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <label class="col-md-5 control-label">Manufacturer</label>
+                                                                <div class="col-md-7">
+                                                                    <label class="control-label" ng-bind="var.Manufacturer"></label>
+                                                                </div>
+                                                            </div>
+                                                            @*<div class="form-group pop-bg">
+                                        <label class="col-md-5 control-label">Manufacturer Code</label>
+                                        <div class="col-md-7">
+                                            <label class="control-label" ng-bind="var.Manufacturercode"></label>
+                                        </div>
+                                    </div>*@
+                                                            <div class="form-group">
+                                                                <label class="col-md-5 control-label">Part Number</label>
+                                                                <div class="col-md-7">
+                                                                    <label class="control-label" ng-bind="var.Partno"></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group pop-bg">
+                                                                <label class="col-md-5 control-label">Applivarion</label>
+                                                                <div class="col-md-7">
+                                                                    <label class="control-label" ng-bind="var.Applivarion"></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <label class="col-md-5 control-label">Drawing No.</label>
+                                                                <div class="col-md-7">
+                                                                    <label class="control-label" ng-bind="var.Drawingno"></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group pop-bg">
+                                                                <label class="col-md-5 control-label">Reference No.</label>
+                                                                <div class="col-md-7">
+                                                                    <label class="control-label" ng-bind="var.Referenceno"></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group ">
+                                                                <label class="col-md-5 control-label">UNSPSC</label>
+                                                                <div class="col-md-7">
+                                                                    <label class="control-label" ng-bind="var.Unspsc"></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group ">
+                                                                <div class="col-md-7">
+                                                                    <img src="{{img.FileData}}" ng-show="img.FileData == null ? false:true" width="200" height="130" />
+                                                                </div>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 popup-scroll">
+                                                    <div class="all-pop">
+
+                                                        <div class="form-group">
+
+                                                            <div class="text-center" style="background: #c2d8eb;">Attribute Detail</div>
+
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <table class="table table-bordered mb-none" style="width: 100% !important;margin: 0 auto;">
+                                                                <thead class="top-border">
+                                                                    <tr>
+                                                                        <td><label class="control-label" style="font-weight:bold">Attribute</label></td>
+                                                                        <td><label class="control-label" style="font-weight:bold">Value</label></td>
+                                                                        <td><label class="control-label" style="font-weight:bold">UOM</label></td>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+
+                                                                    <tr ng-repeat="ls in var.Characteristics">
+                                                                        <td><label class="control-label" ng-bind="ls.Characteristic"></label></td>
+                                                                        <td>
+
+                                                                            @*<label class="col-md-6 control-label" ng-bind="ls.Value"></label>*@
+                                                                            {{ls.Value}}
+                                                                        </td>
+                                                                        <td>
+                                                                            {{ls.UOM}}
+                                                                            @*<label class="col-md-1 control-label" ng-bind="ls.UOM"></label>*@
+
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+
+
+
+                                                        </div>
+
+                                                        <div class="form-group">
+
+                                                            <div class="text-center" style="background: #c2d8eb;">Equipment Detail</div>
+
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Equipment Name</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="var.Equipment.Name"></label>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Equipment Manufacturer</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="var.Equipment.Manufacturer"></label>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Equipment Model No</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="var.Equipment.Modelno"></label>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Equipment Tag No</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="var.Equipment.Tagno"></label>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Equipment Serial No</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="var.Equipment.Serialno"></label>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Additional Information</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="var.Equipment.Additionalinfo"></label>
+                                                            </div>
+
+                                                        </div>
+
+
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 popup-scroll">
+                                                    <div class="all-pop">
+                                                        <div class="form-group">
+
+                                                            <div class="text-center" style="background: #c2d8eb;">Plant</div>
+
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Plant</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.Plant_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Profit Center</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.ProfitCenter_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Storage Lovarion</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.StorageLovarion_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Storage Bin</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.StorageBin_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Valuation Class</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.ValuationClass_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Valuation Type</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.ValuationType_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Price Control</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.PriceControl_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Standard Price</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.StandardPrice_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Moving Avg price</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.MovingAvgprice_"></label>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Valuation varegory</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.Valuationvaregory_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Variance Key</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.VarianceKey_"></label>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="form-group">
+
+                                                            <div class="text-center" style="background: #c2d8eb;">General</div>
+
+                                                        </div>
+
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Industry sector</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.Industrysector_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Material Type</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.Materialtype_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Base UOP</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.BaseUOP_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Unit of Issue</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.Unit_issue_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Alternate UOM</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.AlternateUOM_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Inspection Type</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.Inspectiontype_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Inspection Code</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.Inspectioncode_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Old Material No</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.Oldmaterialno_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Division</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.Division_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Sales Unit</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.Salesunit_"></label>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="form-group ">
+
+                                                            <div class="text-center" style="background:#c2d8eb;">MRP Data</div>
+
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">MRP Type</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.MRPType_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">MRP Controller</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.MRPController_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">LOT Size</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.LOTSize_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Re-Order Point</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.ReOrderPoint_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Procurement Type</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.ProcurementType_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Safety Stock</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.SafetyStock_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Planning Strgy Grp</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.PlanningStrgyGrp_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Avail Check</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.AvailCheck_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Schedule Margin</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.ScheduleMargin_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+
+                                                            <div class="text-center" style="background: #c2d8eb;">Sales & Others</div>
+
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Acc Asignmt varegory</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.AccAsignmtvaregory_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Tax Classifivarion Group</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.TaxClassifivarionGroup_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Item varegory Group</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.ItemvaregoryGroup_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Sales Organization</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.SalesOrganization_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Distribution Channel</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.DistributionChannel_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Material Strategic Group</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.MaterialStrategicGroup_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group pop-bg">
+                                                            <label class="col-md-5 control-label">Purchasing Group</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.PurchasingGroup_"></label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="col-md-5 control-label">Purchasing Value Key</label>
+                                                            <div class="col-md-7">
+                                                                <label class="control-label" ng-bind="erp.PurchasingValueKey_"></label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div id="Approved" class="tab-pane">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <section class="content-with-menu mailbox">
+                                                <div class="content-with-menu-container" data-mailbox data-mailbox-view="folder">
+                                                    <div class="inner-body mailbox-folder">
+
+                                                        <div id="mailbox-email-list" class="mailbox-email-list">
+                                                            <div class="nano has-scrollbar nano-view">
+                                                                <div class="nano-content" tabindex="0">
+                                                                    <ul id="" class="list-unstyled">
+                                                                        <li style="background-color:#c2d8eb">
+                                                                            <div class="col-sender">
+
+                                                                                <p class="m-none ib">
+                                                                                    Item Id
+
+                                                                                </p>
+                                                                            </div>
+                                                                            <div class="col-mail">
+                                                                                <p class="m-none mail-content">
+                                                                                    <span class="subject"> Source </span>
+                                                                                </p>
+                                                                                <p class="m-none mail-date">Approved on</p>
+                                                                            </div>
+                                                                        </li>
+                                                                        <li ng-repeat="data1 in rows_app" class="{{data1.itemStatus}}  req-hand">
+                                                                            <a ng-click="load_data_of_approved($index)">
+                                                                                <div class="col-sender">
+
+                                                                                    <p class="m-none ib" ng-bind="data1.itemId">@*{{data1.itemId}}*@</p>
+                                                                                </div>
+                                                                                <div class="col-mail">
+                                                                                    <p class="m-none mail-content">
+                                                                                        {{data1.source}}
+                                                                                    </p>
+                                                                                    <p class="m-none mail-date" ng-bind="data1.requestStatus">@*{{data1.requestStatus}}*@</p>
+                                                                                </div>
+                                                                            </a>
+                                                                        </li>
+
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </section>
+                                        </div>
+                                        <div class="col-md-6">
+
+                                            <fieldset>
+                                                <legend>
+                                                    {{Req1.itemId}} <span><a id="showstatus1" ng-show="Req1.itemId!=null" style="cursor:pointer;color:black" ng-click="showuserMap(Req1.itemId)"><i class="fas fa-clipboard-list" style="font-size: 20px !important;width: 30px;height: 30px;border: 2px solid #3e79cb;line-height: 24px;text-align: center;" title="View Item Status"></i></a></span>
+                                                    @*<h5 class="message-date pull-right">{{Req1.approver}}requested date</h5>*@
+                                                </legend>
+                                                <div class="panel-body" ng-show="app_visible">
+
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Request Id </label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req1.requestId">@*{{Req1.requestId}}*@ </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Plant</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req1.plant">@*{{Req1.plant}}*@ </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Storage Location </label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req1.storage_Location">@*{{Req1.storage_Location}}*@ </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">UOM</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req1.UOM"></label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="col-md-12" ng-show="codeLogic">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Group</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req1.group">@*{{Req.group}}*@ </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <div class="col-md-12" ng-show="codeLogic">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Subgroup</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req1.subGroup">@*{{Req.subGroup}}*@ </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Material Type</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req1.Materialtype"></label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @*<div class="form-group">
+            <div class="col-md-12">
+                <div class="col-md-4">
+                    <label class="control-label bold">Industrial Sector</label>
+                </div>
+                <div class="col-md-8">
+                    <label class="control-label" ng-bind="Req1.Industrysector"> </label>
+                </div>
+            </div>
+        </div>*@
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Material Group</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req1.MaterialStrategicGroup">@*{{Req.group}}*@ </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    @*<div class="form-group">
+            <div class="col-md-12">
+                <div class="col-md-4">
+                    <label class="control-label bold">Group</label>
+                </div>
+                <div class="col-md-8">
+                    <label class="control-label" ng-bind="Req1.group"></label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-12">
+                <div class="col-md-4">
+                    <label class="control-label bold">Subgroup</label>
+                </div>
+                <div class="col-md-8">
+                    <label class="control-label" ng-bind="Req1.subGroup"></label>
+                </div>
+            </div>
+        </div>*@
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Batch</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req1.Batch">@*{{Req.group}}*@ </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Source</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req1.source"></label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Requester</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req1.requester"></label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @*<div class="form-group">
+            <div class="col-md-12">
+                <div class="col-md-4">
+                    <label class="control-label">Cataloguer</label>
+                </div>
+                <div class="col-md-8">
+                    <label class="control-label">{{Req1.cataloguer}}  </label>
+                </div>
+            </div>
+        </div>*@
+                                                    <div class="form-group" ng-show="Req1.attachment != null && Req1.attachment != ''">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Attachment</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                @*<a target="_blank" href="/Attachment/{{Req1.attachment}}">view</a>*@
+                                                                <a ng-click="Downloadfile(Req1.itemId)" class="on-default edit-row download"><i class="fa fa-download"></i> Download</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @*<div class="form-group">
+            <div class="col-md-12">
+                <div class="col-md-1 col-sm-offset-5 form-submit">
+                    <input id="submit_button" type="submit" class="btn btn-primary" value="Submit">
+                </div>
+            </div>
+        </div>*@
+                                                </div>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="Rejected" class="tab-pane">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <section class="content-with-menu mailbox">
+                                                <div class="content-with-menu-container" data-mailbox data-mailbox-view="folder">
+                                                    <div class="inner-body mailbox-folder">
+
+                                                        <div id="mailbox-email-list" class="mailbox-email-list">
+                                                            <div class="nano has-scrollbar nano-view">
+                                                                <div class="nano-content" tabindex="0">
+
+
+                                                                    <ul id="" class="list-unstyled">
+                                                                        <li style="background-color:#c2d8eb">
+                                                                            <div class="col-sender">
+
+                                                                                <p class="m-none ib">
+                                                                                    Item Id
+
+                                                                                </p>
+                                                                            </div>
+                                                                            <div class="col-mail">
+                                                                                <p class="m-none mail-content">
+                                                                                    <span class="subject"> Source </span>
+                                                                                </p>
+                                                                                <p class="m-none mail-date">Rejected On</p>
+                                                                            </div>
+                                                                        </li>
+                                                                        <li ng-repeat="data2 in rows_rej" class="{{data2.itemStatus}}">
+                                                                            <a href="#" ng-click="load_data_of_rejected($index)">
+                                                                                <div class="col-sender">
+
+                                                                                    <p class="m-none ib" ng-bind="data2.itemId">@*{{data2.itemId}}*@</p>
+                                                                                </div>
+                                                                                <div class="col-mail">
+                                                                                    <p class="m-none mail-content">
+                                                                                        <span class="subject" ng-bind="data2.source">@*{{data2.source}}*@</span>
+
+                                                                                    </p>
+                                                                                    <p class="m-none mail-date" ng-bind="data2.requestStatus">@*{{data2.requestStatus}}*@</p>
+                                                                                </div>
+                                                                            </a>
+                                                                        </li>
+
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </section>
+                                        </div>
+                                        <div class="col-md-6">
+
+                                            <fieldset>
+                                                <legend>
+                                                    {{Req2.itemId}} <span><a id="showstatus2" ng-show="Req2.itemId!=null" style="cursor:pointer;color:black" ng-click="showuserMap(Req2.itemId)"><i class="fas fa-clipboard-list" style="font-size: 20px !important;width: 30px;height: 30px;border: 2px solid #3e79cb;line-height: 24px;text-align: center;" title="View Item Status"></i></a></span>
+                                                    @*<h5 class="message-date pull-right" ng-bind="Req2.approver">{{Req2.approver}}</h5>*@
+                                                </legend>
+
+                                                <div class="panel-body" ng-show="rej_visible">
+
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Request Id </label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req2.requestId">@*{{Req2.requestId}}*@</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Plant</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req2.plant">@*{{Req2.plant}}*@ </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Storage Location </label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req2.storage_Location">@*{{Req2.storage_Location}}*@ </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">UOM</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req2.UOM"></label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="col-md-12" ng-show="codeLogic">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Group</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req2.group">@*{{Req.group}}*@ </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <div class="col-md-12" ng-show="codeLogic">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Subgroup</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req2.subGroup">@*{{Req.subGroup}}*@ </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Material Type</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req2.Materialtype"></label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @*<div class="form-group">
+            <div class="col-md-12">
+                <div class="col-md-4">
+                    <label class="control-label bold">Industrial Sector</label>
+                </div>
+                <div class="col-md-8">
+                    <label class="control-label" ng-bind="Req2.Industrysector"> </label>
+                </div>
+            </div>
+        </div>*@
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Material Group</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req2.MaterialStrategicGroup">@*{{Req.group}}*@ </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Batch</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req2.Batch">@*{{Req.group}}*@ </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Source</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req2.source">@*{{Req2.source}}*@ </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Requester</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req2.requester">@*{{Req2.requester}}*@ </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label bold">Reason</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                <label class="control-label" ng-bind="Req2.reason_rejection">@*{{Req2.reason_rejection}}*@ </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group" ng-show="Req2.attachment != null && Req2.attachment != ''">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-4">
+                                                                <label class="control-label">Attachment</label>
+                                                            </div>
+                                                            <div class="col-md-8">
+                                                                @*<a target="_blank" href="/Attachment/{{Req2.attachment}}">view</a>*@
+                                                                <a ng-click="Downloadfile(Req2.itemId)" class="on-default edit-row download"><i class="fa fa-download"></i> Download</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+               
+            </section>
+        </div>
+    </div>
+
+    <!-- end: page -->
+    <table id="flowconId" style="display:none">
+        <tr>
+            <td colspan="10">
+                <ul style="list-style:none">
+                    <li style="float: left;width: 20%;"><span style="border: 1px solid #008000;background: #008000;float: left;width: 12px;height: 12px;margin: 3px;"></span>Completed</li>
+                    <li style="float: left;width: 20%;"><span style="border: 1px solid orange;background: orange;float: left;width: 12px;height: 12px;margin: 3px;"></span>In Progress</li>
+                    <li style="float: left;width: 20%;"><span style="border: 1px solid lightgray;background: lightgray;float: left;width: 12px;height: 12px;margin: 3px;"></span>To be done</li>
+                </ul>
+            </td>
+        </tr>
+        <tr><td colspan="5"><h5>Request Id : <label ng-bind="itemstatusLst[0].RequestId" /></h5></td><td colspan="5"><h5>Item Code : <label ng-bind="itemstatusLst[0].Itemcode" /></h5></td></tr>
+        <tr>
+            <td width="5%">
+                <i class="fa fa-user fa-5x {{itemstatusLst[0].Status==0?'gray':''}}{{itemstatusLst[0].Status==-1?'orange':''}}{{itemstatusLst[0].Status==2?'green':''}}"></i>
+
+            </td>
+            <td width="5%">
+                <i class="fa fa-arrow-{{itemstatusLst[0].Status==-1?'left':'right'}} fa-2x {{itemstatusLst[0].Status==0?'gray':''}}{{itemstatusLst[0].Status==-1?'orange':''}}{{itemstatusLst[0].Status==2?'green':''}}"></i>
+            </td>
+            <td width="5%">
+                <i class="fa fa-user fa-5x {{itemstatusLst[1].Status==0?'gray':''}}{{itemstatusLst[1].Status==1|| itemstatusLst[1].Status==-1?'orange':''}}{{itemstatusLst[1].Status==2?'green':''}}"></i>
+
+            </td>
+            <td width="5%">
+                <i class="fa fa-arrow-right fa-2x {{itemstatusLst[1].Status==0 || itemstatusLst[1].Status==-1?'gray':''}}{{itemstatusLst[1].Status==1?'orange':''}}{{itemstatusLst[1].Status==2?'green':''}}"></i>
+            </td>
+            <td width="5%">
+                <i class="fa fa-user fa-5x {{itemstatusLst[2].Status==0?'gray':''}}{{itemstatusLst[2].Status==1 || itemstatusLst[2].Status==-1?'orange':''}}{{itemstatusLst[2].Status==2?'green':''}}"></i>
+
+            </td>
+            <td width="5%">
+                <i class="fa fa-arrow-{{itemstatusLst[2].Status==-1?'left':'right'}} fa-2x {{itemstatusLst[2].Status==0?'gray':''}}{{itemstatusLst[2].Status==1 || itemstatusLst[2].Status==-1?'orange':''}}{{itemstatusLst[2].Status==2?'green':''}}"></i>
+            </td>
+            <td width="5%">
+                <i class="fa fa-user fa-5x {{itemstatusLst[3].Status==0?'gray':''}}{{itemstatusLst[3].Status==1 || itemstatusLst[3].Status==-1 || itemstatusLst[3].Status==-2?'orange':''}}{{itemstatusLst[3].Status==2?'green':''}}"></i>
+
+            </td>
+            @*<td width="5%">
+                <i class="fa fa-arrow-{{itemstatusLst[4].Status==-1?'left':'right'}} fa-2x {{itemstatusLst[3].Status==0 ||(itemstatusLst[4].Status==0 && itemstatusLst[3].Status!=1)?'gray':''}}{{itemstatusLst[4].Status==-1 ?'orange':''}}{{itemstatusLst[3].Status==1?'orange':''}}{{itemstatusLst[3].Status==2?'green':''}}"></i>
+            </td>
+            <td width="5%">
+                <i class="fa fa-user fa-5x {{itemstatusLst[4].Status==0?'gray':''}}{{itemstatusLst[4].Status==1 || itemstatusLst[4].Status==-1|| itemstatusLst[3].Status==-2?'orange':''}}{{itemstatusLst[4].Status==2?'green':''}}"></i>
+
+            </td>
+
+            <td width="5%">
+                <i class="fa fa-arrow-{{itemstatusLst[5].Status==-1?'left':'right'}} fa-2x {{itemstatusLst[4].Status==0 ||(itemstatusLst[5].Status==0 && itemstatusLst[4].Status!=1)?'gray':''}}{{itemstatusLst[5].Status==-1 ?'orange':''}}{{itemstatusLst[4].Status==1?'orange':''}}{{itemstatusLst[4].Status==2?'green':''}}"></i>
+            </td>
+            <td width="5%">
+                <i class="fa fa-user fa-5x {{itemstatusLst[5].Status==0?'gray':''}}{{itemstatusLst[5].Status==1 || itemstatusLst[5].Status==-1?'orange':''}}{{itemstatusLst[5].Status==2?'green':''}}"></i>
+
+            </td>*@
+        </tr>
+
+        <tr>
+            <td width="5%">
+
+                <h6 class="user-h6">Requester</h6>
+                <p class="user-para">{{itemstatusLst[0].UserName}}, {{itemstatusLst[0].Date}}</p>
+            </td>
+            <td width="5%"></td>
+            <td width="5%">
+
+                <h6 class="user-h6">Approver</h6>
+                <p class="user-para">{{itemstatusLst[1].UserName}}, {{itemstatusLst[1].Date}}</p>
+            </td>
+            <td width="5%"></td>
+            <td width="5%">
+
+                <h6 class="user-h6">Cataloguer</h6>
+                <p class="user-para">{{itemstatusLst[2].UserName}}, {{itemstatusLst[2].Date}}</p>
+            </td>
+            <td width="5%"></td>
+            <td width="5%">
+
+                <h6 class="user-h6">Reviewer</h6>
+                <p class="user-para">{{itemstatusLst[3].UserName}}, {{itemstatusLst[3].Date}}</p>
+            </td>
+            @*<td width="5%"></td>
+            <td width="5%">
+
+                <h6 class="user-h6">Procurement</h6>
+                <p class="user-para">{{itemstatusLst[4].UserName}}, {{itemstatusLst[4].Date}}</p>
+            </td>
+            <td width="5%"></td>
+            <td width="5%">
+
+                <h6 class="user-h6">Releaser</h6>
+                <p class="user-para">{{itemstatusLst[5].UserName}}, {{itemstatusLst[5].Date}}</p>
+            </td>*@
+        </tr>
+
+    </table>
+</section>
+
+<script src="/Scripts/angular-busy.min.js"></script>
+<script src="/Scripts/ctrls/MaterialApprove.js"></script>
+
+<script src="~/Scripts/jBox.js"></script>
+

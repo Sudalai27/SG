@@ -1,0 +1,354 @@
+﻿
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/jBox.css" rel="stylesheet" />
+<link href="~/Content/angular-busy.min.css" rel="stylesheet" />
+<section role="main" class="content-body" ng-controller="DashboardController" >
+  
+    <header class="alert-messages">
+        <div class="col-md-12">
+               <div class="col-md-6"></div>
+            <div class="col-md-2">
+                <div cg-busy="cgBusyPromises" style="margin-top: -45px;z-index: 11111;position:fixed;width:50%"> </div>
+            </div>
+        </div>
+    </header>
+    <!-- start: page -->
+    <section class="panel">
+        <header class="panel-heading">
+            <h2 class="panel-title" >DASHBOARD</h2>
+</header>
+
+        <div class="tab-content">
+          
+            <div class="row">
+              
+                <div class="col-md-6">
+                 
+                    <div class="form-group" id="container">
+                        <section class="panel">
+                            <div class="panel-body">
+
+                                <table class="table table-bordered table-striped mb-none col-md-12">
+                                    <thead>
+                                      
+                                        <tr class="bg-color">
+                                            <th  class="bg-color">Catalog Overall- {{overall.cat_clf}}%</th>
+                                            <th  class="bg-color">QC Overall- {{overall.Rev_clf}}%</th>
+                                            <th  class="bg-color"><a id="showstatus" style="color:white;cursor:pointer" ><i class="fas fa-clipboard-list" style="font-size:18px !important; color:white" title="View Delivered Batch Status"></i>&nbsp;Delivered {{BatchLst[0].cat_clf}}%</a></th>
+                                        </tr>
+                                        @*<tr class="bg-color1">
+                                            <th>Completed</th>
+                                            <th>Pending</th>
+                                            <th>Completed</th>
+                                            <th>Pending</th>
+                                            <th>Completed</th>
+                                           <th>Pending</th>
+                                        </tr>*@
+                                    </thead>
+                                    <tbody>
+                                        <tr style="text-align:center">
+                                            <td style="color:cornflowerblue"><span style="font-size:25px;text-align:center;">{{overall.cat_comp}}</span> / {{overall.Rev_req}}</td>
+
+                                            <td style="color:#FF6347"><span style="font-size:25px;text-align:center;">{{overall.Rev_comp}}</span> / {{overall.Rev_req}}</td>
+
+                                            <td style="color:green"><span style="font-size:25px;text-align:center;">{{BatchLst[0].cat_comp}}</span> / {{overall.Rev_req}}</td>
+                                            @*<td><span style="font-size:20px;text-align:center;">{{BatchLst[0].cat_pen}}</span>/ {{overall.Rev_req}}</td>*@
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                              
+                            </div>
+                            <div id="chart_div4" style="width:100%;height:500px;border:1px solid #cccccc;">Loading...</div>
+                        </section>
+                        <table class="table table-bordered mb-none" id="flowconId" style="display:none" border="1">
+                            <tr>
+                                <td>Sl.No.</td>
+                                <td>Batch Id</td>
+                                <td>Delivered </td>
+                                <td>Rework</td>
+
+
+                            </tr>
+                            <tr ng-repeat="ls in BatchLst ">
+                                <td>{{$index+1}}</td>
+                                <td>{{ls.name}}</td>
+                                <td style="text-align:right">{{ls.Rev_comp}}</td>
+                                <td style="text-align:right">{{ls.Rev_pen}}</td>
+
+                            </tr>
+
+
+
+                        </table>
+                    
+                        <br />
+                      
+                    </div>
+                </div>
+                <div class="col-md-6">
+
+                    <section class="panel">
+                        <header class="card-header">
+                            <h5 style="background: #306897;margin: 0px;color: #fff;padding: 3px;text-align:center">Catalog <span style="color:greenyellow;text-align:right">(Last update at {{overall.name}})</span></h5>
+                        </header>
+                        <div class="panel-body">
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <div class="col-md-2"><label>Date</label></div>
+                                    <div class="col-md-4">
+                                        <input type="text" id="txtdte2" name="Fromdate" ng-model="dte" class="form-control" autocomplete="off" placeholder="From Date" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="text" id="txtdte3" name="Todate" ng-model="dte1" class="form-control" autocomplete="off" placeholder="To Date" required>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <button class="btn btn-primary" ng-click="bindItemHistoryGO()">Go</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div ng-show="showOverallReport == true">
+                                <div class="col-md-12">
+                                    <div class="table-responsive">
+                                        <div style="width:96%">
+                                            <table class="table table-bordered mb-none">
+                                                <thead>
+                                                    <tr class="table-dash">
+                                                      
+                                                        <th style="text-align:center;width:100%" colspan="5">DAILY STATUS</th>
+                                                      
+
+                                                    </tr>
+                                                    <tr class="all-data">
+                                                        <th style="width:20%;text-align:center;">Req.Date</th>
+                                                        <th style="width:20%;text-align:center;">Target</th>
+                                                        <th style="width:20%;text-align:center;">Completed</th>
+                                                        <th style="width:20%;text-align:center;">Pending</th>
+                                                        <th style="width:20%;text-align:center;">Rework</th>
+                                                       
+                                                    </tr>
+                                                </thead>
+                                            </table>
+                                        </div>
+                                        <div style="display:block;max-height:200px;overflow-y:scroll;width:98.5%">
+                                            <table class="table table-bordered mb-none daily-rep">
+                                                <tbody>
+                                                    <tr id="{{$index}}" ng-click="clickToOpen((mdl.CreatedOn.replace('/Date(','').replace(')/','') | date:'MMM dd yyyy'),$index)" ng-repeat="mdl in ItemHistoryList | orderBy:'CreatedOn'" class="all-data">
+                                                        <td style="width:20%;text-align:center;">{{mdl.CreatedOn =='/Date(-62135596800000)/'?'': mdl.CreatedOn.replace('/Date(','').replace(')/','') | date:"MMM dd yyyy"}}</td>
+                                                        <td style="width: 20%;text-align:center;" ng-bind="mdl.total"></td>
+                                                        <td style="width: 20%;text-align:center;" ng-bind="mdl.Completed"></td>
+                                                        <td style="width: 20%;text-align:center;" ng-bind="mdl.Pending"></td>
+                                                        <td style="width:20%;text-align:center;" ng-bind="mdl.Clarification"></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-12">
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th colspan="7" class="bg-color">Overall Count</th>
+                                            </tr>
+                                            <tr style="background: #fff;">
+                                                <th style="text-align:center">S.No</th>
+                                                <th style="text-align:center">User Name</th>
+                                                <th style="text-align:center"> Target</th>
+                                                <th style="text-align:center"> Completed</th>
+                                                <th style="text-align:center"> Avail</th>
+                                                <th style="text-align:center"> Rework</th>
+                                               
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="mdl1 in overalldata | orderBy:'-cat_comp'" @*class="all-data"*@ style="background: #fff;">
+                                                <td style="text-align:center">{{$index+1}}</td>
+                                                <td style="text-align:center">
+                                                <a id="showinfo{{$index}}" ng-click="showUser(mdl1.name,$index,'Catalogue')" style="cursor:pointer">{{mdl1.name}}</a>
+                                                   </td>
+                                                <td style="text-align:center" ng-bind="mdl1.cat_req"></td>
+                                                <td style="text-align:center" ng-bind="mdl1.cat_comp"></td>
+                                                <td style="text-align:center" ng-bind="mdl1.cat_pen"></td>
+                                                <td style="text-align:center" >{{mdl1.cat_clf}} </td>
+                                               
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                   
+                                </div>
+                            </div>
+                            <div ng-show="showOverallReport == false" class="col-md-12">No Record Found....</div>
+                        </div>
+                       
+                       
+</section>
+                    <section class="panel">
+                        <header class="card-header">
+                            <h5 style="background: #306897;margin: 0px;color: #fff;padding: 3px;text-align:center">Quality Control</h5>
+                        </header>
+                        <div class="panel-body">
+
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <div class="col-md-2"><label>Date</label></div>
+                                    <div class="col-md-4">
+                                        <input type="text" id="txtdte4" name="Fromdate1" ng-model="dte4" class="form-control" autocomplete="off" placeholder="From Date" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="text" id="txtdte5" name="Todate1" ng-model="dte5" class="form-control" autocomplete="off" placeholder="To Date" required>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <button class="btn btn-primary" ng-click="bindItemHistoryQCGO()">Go</button>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div ng-show="showOverallReportQc == true">
+                                <div class="col-md-12">
+                                    <div class="table-responsive">
+                                        <div style="width:96%">
+                                            <table class="table table-bordered mb-none">
+                                                <thead>
+                                                    <tr class="table-dash">
+                                                      
+                                                        <th style="text-align:center;width:100%" colspan="5">DAILY STATUS</th>
+                                                      
+
+                                                    </tr>
+                                                    <tr class="all-data">
+                                                        <th style="width:20%;text-align:center;">Req.Date</th>
+                                                        <th style="width:20%;text-align:center;">Target</th>
+                                                        <th style="width:20%;text-align:center;">Completed</th>
+                                                        <th style="width:20%;text-align:center;">QC Avail</th>
+                                                        <th style="width:20%;text-align:center;">Rework</th>
+                                                      
+                                                    </tr>
+                                                </thead>
+                                            </table>
+                                        </div>
+                                        <div style="display:block;max-height:200px;overflow-y:scroll;width:98.5%">
+                                            <table class="table table-bordered mb-none daily-rep">
+                                                <tbody>
+                                                    <tr id="{{$index}}" ng-click="clickToOpen((mdl.CreatedOn.replace('/Date(','').replace(')/','') | date:'MMM dd yyyy'),$index)" ng-repeat="mdl in ItemHistoryListQC  | orderBy:'CreatedOn'" class="all-data">
+                                                        <td style="width:20%;text-align:center;">{{mdl.CreatedOn =='/Date(-62135596800000)/'?'': mdl.CreatedOn.replace('/Date(','').replace(')/','') | date:"MMM dd yyyy"}}</td>
+                                                        <td style="width: 20%;text-align:center;" ng-bind="mdl.total"></td>
+                                                        <td style="width: 20%;text-align:center;color:green" ng-bind="mdl.Completed"></td>
+                                                        <td style="width: 20%;text-align:center;color:red" ng-bind="totAvail"></td>
+                                                        <td style="width:20%;text-align:center;" ng-bind="mdl.Clarification"></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-12">
+
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th colspan="7" class="bg-color">Overall Count</th>
+                                            </tr>
+                                            <tr style="background: #fff;">
+                                                <th style="text-align:center">S.No</th>
+                                                <th style="text-align:center">User Name</th>
+                                                <th style="text-align:center"> Target</th>
+                                                <th style="text-align:center"> Completed</th>
+                                                <th style="text-align:center"> Avail</th>
+                                                <th style="text-align:center"> Rework</th>
+                                             
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="mdl1 in overalldataQC | orderBy:'-cat_comp'" @*class="all-data"*@ style="background: #fff;">
+                                                <td style="text-align:center">{{$index+1}}</td>
+                                                 <td style="text-align:center">
+                                                    <a id="showinfo{{$index}}" ng-click="showUser(mdl1.Revname,$index,'QC')" style="cursor:pointer">{{mdl1.Revname}}</a>
+                                                </td>
+                                                <td style="text-align:center" ng-bind="mdl1.Rev_req"></td>
+                                                <td style="text-align:center" ng-bind="mdl1.Rev_comp"></td>
+                                                <td style="text-align:center" ng-bind="mdl1.Rev_pen"></td>
+                                                <td style="text-align:center" >{{mdl1.Rev_clf}}</td>
+
+                                              
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            </div>
+                         
+                        </div>
+                    </section>
+                  
+
+                </div>
+            </div>
+           
+        </div>
+        <div id="Userinfo">
+            <div class="col-md-6">
+                <span style="color:red">Name : {{Name}}</span>
+                <table class="table table-bordered mb-none" border="1">
+                    <tr>
+                        <td>Sl.No.</td>
+                        <td>Date</td>
+                        <td>Target</td>
+                        <td>Pending</td>
+                        <td>Completed </td>
+                        <td>Rework</td>
+
+
+
+                    </tr>
+                    <tr ng-repeat="ls in UserLst ">
+                        <td>{{$index+1}}</td>
+                        <td> {{ls.CreatedOn =='/Date(-62135596800000)/'?'': ls.CreatedOn.replace('/Date(','').replace(')/','') | date:"MMM dd yyyy"}}</td>
+                        <td style="text-align:right">{{ls.Target}}</td>
+                        <td style="text-align:right">{{ls.Pending}}</td>
+                        <td style="text-align:right">{{ls.Completed}}</td>
+                        <td style="text-align:right">{{ls.Rework}}</td>
+
+
+                    </tr>
+
+
+
+                </table>
+            </div>
+            <div class="col-md-6">
+                <div id="chart_div" style="width:100%;height:250px;border:1px solid #cccccc;">Loading...</div>
+            </div>
+        </div>
+    </section>
+   
+</section>
+
+
+<script src="/Scripts/ctrls/Dashboardctrl.js"></script>
+<script type="text/javascript" src="https://www.google.com/jsapi"></script>
+   @* <script src="/Scripts/jsapi.js"></script>*@
+<script type="text/javascript">
+
+
+    google.charts.load('visualization', '1', { packages: ['corechart'] });
+    google.charts.setOnLoadCallback(function () {
+        angular.element("div#container").scope().drawChart();
+     
+       
+    });
+ 
+    
+
+</script>
+<script src="/Scripts/angular-busy.min.js"></script>
+
+<script src="~/Scripts/jBox.js"></script>

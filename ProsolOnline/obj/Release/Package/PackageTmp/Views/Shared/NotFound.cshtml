@@ -1,0 +1,22 @@
+﻿
+@{
+    ViewBag.Title = "NotFound";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section role="main" class="content-body" >
+    <header class="page-header">      
+    </header>
+  
+    <div class="row" style="padding:50px">
+        <h3>
+            Application Error:
+        </h3>
+        <h4>
+            Sorry, The Page, You are Looking for is not found.
+        </h4>
+        <h6>@Html.ActionLink("Go Back To Dashboard", "HomeIndex", "Dashboard")</h6>
+        <br />
+        <br />
+    </div>
+    </section>
